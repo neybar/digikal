@@ -6,7 +6,9 @@ This file is the **root agent instructions** for every tool and agent (Claude Co
 
 ## Multi-agent working rules
 
-- Each agent works on its own feature branch; never commit to, push or merge the default branch.
+- The default branch is `master`, always; never create or rename to `main` (James, 2026-11-29).
+- Each agent works on its own feature branch; never commit to, push or merge `master`. (The initial setup commits went straight to `master`; that was bootstrap only.)
+- Open work lives in Beads: start with `bd ready`.
 - Keep changes surgical: touch only what the task needs, and state assumptions up front.
 - Define how a task will be verified before starting, and report outcomes faithfully (failures included).
 - Hand-offs between agents go through written notes or issues, not assumptions about shared context.
