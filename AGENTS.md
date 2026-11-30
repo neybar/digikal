@@ -27,11 +27,11 @@ TODO: fill in as the project takes shape.
 
 This section beats the generated Beads blocks below and the `bd prime` text injected at session start. In particular, ignore their "local Dolt DB" / `refs/dolt/data` / `bd dolt push` text: the issue database is on a shared server, not synced through git.
 
-- **Shared server** `dolt.thelances.net:3307`, database `calendar`, prefix `cal`, user `beads`, TLS. `.beads/metadata.json` records host, user, TLS and database, but not the port: `dolt_server_port` there is deprecated. The port comes from `BEADS_DOLT_SERVER_PORT` or the git-ignored `.beads/dolt-server.port` (contents `3307`); a fresh clone needs one of them, or `bd` reports the server at port 0. `zsh_custom/beads.zsh` (from the dotfiles repo) exports the same values for interactive shells.
+- **Shared server**: connection details (host, user, TLS, database) are in `.beads/metadata.json`; issue prefix is `cal`. It does not record the port: `dolt_server_port` there is deprecated. The port comes from `BEADS_DOLT_SERVER_PORT` or the git-ignored `.beads/dolt-server.port` (contents `3307`); a fresh clone needs one of them, or `bd` reports the server at port 0. `zsh_custom/beads.zsh` (from the dotfiles repo) exports the same values for interactive shells.
 - **Password** comes from `~/.config/beads/credentials` (per user, mode 600), never the repo.
 - **Identity**: `BEADS_ACTOR=<tool>@<host>` (e.g. `claude@orcrist`) or `--actor <tool>@<host>`.
 - **Server unreachable**: never `bd init`, start, or create a local or embedded database (it splits the history). Do the work and note what to file, claim or close.
-- **Never commit `.beads/issues.jsonl`** or any JSONL export, and never run `bd dolt push`/`pull` (there are no Dolt remotes).
+- **Issues stay private.** This repo is public but the project management is not: never paste issue titles, bodies or comments into commits, PRs, docs or code comments, and never commit `.beads/issues.jsonl` or any JSONL export, and never run `bd dolt push`/`pull` (there are no Dolt remotes).
 - **Git follows "Multi-agent working rules"** above (feature branches; never the default branch), whatever a Beads profile or session-close checklist says. This is about git only: still never `bd dolt push`/`pull`.
 - Persistent project knowledge goes in `bd remember`, not ad hoc memory files.
 - `bd setup <tool>` rewrites generated blocks: never edit between `BEGIN/END` markers, and never rerun `bd setup claude` (it re-adds a Beads block to `CLAUDE.md`).
