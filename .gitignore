@@ -8,3 +8,7 @@
 
 # Third-party captures and clones (copyrighted, local-only)
 reference/
+
+# Device dumps and diagnostics (private: Wi-Fi creds, serials, vendor firmware)
+backups/
+diagnostics/
