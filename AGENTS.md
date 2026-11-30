@@ -1,6 +1,6 @@
 # digikal
 
-<!-- One-line description of what digikal is: TODO -->
+A digital info center (family calendar, chores, photos, at-a-glance info) shown on a wall- or counter-mounted display in the kitchen or living area, in the spirit of Skylight and Apolosign. The hardware + software together are the product; the repo is public for show, not for outside contributors.
 
 This file is the **root agent instructions** for every tool and agent (Claude Code, Codex, Cursor, ...). `CLAUDE.md` imports it and adds only Claude Code-specific rules. Put shared rules here.
 
