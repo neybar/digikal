@@ -19,6 +19,19 @@ No tokens, passwords, API keys, private keys or machine-identifying config in an
 
 Agent shells have no TTY: a command that prompts hangs. Use `cp -f`, `mv -f`, `rm -f`, `-y` flags, and `ssh -o BatchMode=yes`.
 
+## Background
+
+Read `docs/inspiration.md` first: digikal follows the rooted-Android-photo-frame + web-dashboard pattern from wesbos/photo-frame-dashboard and huntsyea/kitchen-frame. `reference/` (git-ignored) holds local captures and clones of those sources; never commit it.
+
+## Working on the frame (hardware)
+
+When an agent touches the physical frame over ADB, follow upstream's hard-won rules (wesbos/photo-frame-dashboard, "For agents: start here"):
+
+- Reads are fine. **Ask James before every write** (flash, partitions, `/system`, installs, disabling apps); a past approval does not cover a new write.
+- No writes before a verified backup; verify each write by reading it back. Stop at the first mismatch and report it.
+- One change at a time, with the undo recorded first. Prove the way back (Android Settings reachable by hand, persistent ADB) before closing the way in.
+- Device dumps, serials, MACs, Wi-Fi details and vendor APKs never go in the repo.
+
 ## Project layout
 
 TODO: fill in as the project takes shape.
